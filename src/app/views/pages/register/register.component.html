@@ -1,0 +1,100 @@
+<div class="background-login min-vh-100 d-flex flex-row align-items-center">
+  <c-container breakpoint="md">
+    <c-row class="justify-content-center">
+      <c-col lg="6">
+        <c-card class="p-4">
+          <c-card-body>
+            <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+              <h1>Crear Cuenta</h1>
+              <p class="text-body-secondary">Crea tu cuenta para gestionar tus tareas</p>
+
+              <!-- Campo Nombre -->
+              <c-input-group class="mb-3">
+                <span cInputGroupText><svg cIcon name="cil-user"></svg></span>
+                <input cFormControl formControlName="nombre" placeholder="Nombre completo"
+                  [class.is-invalid]="registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched" />
+                @if (registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched) {
+                <div class="invalid-feedback">
+                  @if (registerForm.get('nombre')?.errors?.['required']) {
+                  <div>Nombre requerido</div>
+                  }
+                  @if (registerForm.get('nombre')?.errors?.['minlength']) {
+                  <div>Mínimo 3 caracteres</div>
+                  }
+                </div>
+                }
+              </c-input-group>
+
+              <!-- Campo Email -->
+              <c-input-group class="mb-3">
+                <span cInputGroupText><svg cIcon name="cil-envelope-closed"></svg></span>
+                <input cFormControl formControlName="email" placeholder="Correo electrónico"
+                  [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched" />
+                @if (registerForm.get('email')?.invalid && registerForm.get('email')?.touched) {
+                <div class="invalid-feedback">
+                  @if (registerForm.get('email')?.errors?.['required']) {
+                  <div>Correo electrónico requerido</div>
+                  }
+                  @if (registerForm.get('email')?.errors?.['email']) {
+                  <div>Correo electrónico no válido</div>
+                  }
+                </div>
+                }
+              </c-input-group>
+
+              <!-- Campo Password -->
+              <c-input-group class="mb-4">
+                <span cInputGroupText><svg cIcon name="cil-lock-locked"></svg></span>
+                <input [type]="showPassword ? 'text' : 'password'" type="password" cFormControl
+                  formControlName="password" placeholder="Contraseña"
+                  [class.is-invalid]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched" />
+                <span class="button-eye" (click)="togglePasswordVisibility()" cInputGroupText><i
+                    [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye-fill'"></i></span>
+                @if (registerForm.get('password')?.invalid && registerForm.get('password')?.touched) {
+                <div class="invalid-feedback">
+                  @if (registerForm.get('password')?.errors?.['required']) {
+                  <div>Contraseña requerida</div>
+                  }
+                  @if (registerForm.get('password')?.errors?.['minlength']) {
+                  <div>Mínimo 6 caracteres</div>
+                  }
+                </div>
+                }
+              </c-input-group>
+
+              <!-- Campo Confirmar Password -->
+              <c-input-group class="mb-4">
+                <span cInputGroupText><svg cIcon name="cil-lock-locked"></svg></span>
+                <input [type]="showPasswordConfirm ? 'text' : 'password'" type="password" cFormControl
+                  formControlName="confirmPassword" placeholder="Confirmar contraseña"
+                  [class.is-invalid]="registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched" />
+                <span class="button-eye" (click)="togglePasswordConfirmVisibility()" cInputGroupText><i
+                    [class]="showPasswordConfirm ? 'bi bi-eye-slash' : 'bi bi-eye-fill'"></i></span>
+                @if (registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched) {
+                <div class="invalid-feedback">
+                  <div>Las contraseñas no coinciden</div>
+                </div>
+                }
+              </c-input-group>
+
+              <c-row>
+                <c-col xs="12">
+                  <button cButton class="btn-neon w-100 mb-3" type="submit"
+                    [disabled]="loading || registerForm.invalid">
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+                    Crear cuenta
+                  </button>
+                </c-col>
+                <c-col xs="12" class="text-center">
+                  <a routerLink="/login" class="text-decoration-none">¿Ya tienes cuenta? Inicia sesión</a>
+                </c-col>
+              </c-row>
+            </form>
+          </c-card-body>
+        </c-card>
+      </c-col>
+    </c-row>
+  </c-container>
+</div>
+
+<app-toast-alert #toast />

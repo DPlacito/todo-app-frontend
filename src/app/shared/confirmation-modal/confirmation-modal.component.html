@@ -1,0 +1,16 @@
+<c-modal [visible]="visible()" alignment="center" (visibleChange)="onVisibleChange($event)">
+    <c-modal-header>
+        <h5 cModalTitle>{{ title }}</h5>
+    </c-modal-header>
+
+    <c-modal-body>
+        <ng-content></ng-content>
+    </c-modal-body>
+
+    <c-modal-footer>
+        <button cButton color="secondary" (click)="close()">Cancelar</button>
+        <button cButton class="btn-neon" (click)="confirm()">
+            {{ confirmText }}
+        </button>
+    </c-modal-footer>
+</c-modal>

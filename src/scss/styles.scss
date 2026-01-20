@@ -1,0 +1,51 @@
+/* You can add global styles to this file, and also import other style files */
+
+// Import styles with default layout.
+@use "@coreui/coreui/scss/coreui" as * with ($enable-deprecation-messages: false);
+
+// Import Chart.js custom tooltips styles
+@use "@coreui/chartjs/scss/coreui-chartjs";
+
+// Custom styles for this theme
+@use "theme";
+
+// Some temp fixes
+//@use "fixes";
+
+// If you want to add custom CSS you can put it here.
+@use "custom";
+
+// Examples
+// We use those styles to show code examples, you should remove them in your application.
+@use "examples";
+
+:root {
+  --cui-primary: rgb(119, 184, 59);
+  --cui-primary-rgb: 119, 184, 59;
+}
+
+.btn-primary {
+  --cui-btn-color: #ffffff;
+  --cui-btn-bg: rgb(119, 184, 59) !important;
+  --cui-btn-border-color: rgb(100, 160, 48);
+  --cui-btn-hover-color: #ffffff;
+  --cui-btn-hover-bg: rgb(104, 168, 50);
+  --cui-btn-hover-border-color: rgb(90, 145, 43);
+  --cui-btn-focus-shadow-rgb: 119, 184, 59;
+  --cui-btn-active-color: #ffffff;
+  --cui-btn-active-bg: rgb(90, 145, 43);
+  --cui-btn-active-border-color: rgb(78, 125, 37);
+  --cui-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.2);
+  --cui-btn-disabled-color: #eaf3e3;
+  --cui-btn-disabled-bg: rgb(180, 210, 150);
+  --cui-btn-disabled-border-color: rgb(160, 195, 135);
+}
+
+.form-control:focus {
+  border-color: rgb(119, 184, 59);
+  box-shadow: 0 0 0 0.25rem rgba(119, 184, 59, 0.25);
+}
+
+.bg-primary {
+  background-color: rgb(119, 184, 59), rgb(119, 184, 59) !important;
+}

@@ -1,0 +1,142 @@
+<c-row class="mb-3">
+  <c-col xs="12" class="text-end">
+    <button cButton class="btn-neon" (click)="openModal()">
+      <svg cIcon name="cil-notes" class="me-2"></svg> Nueva Tarea
+    </button>
+  </c-col>
+</c-row>
+
+<c-row class="mb-3">
+  <c-col md="3" xs="6">
+    <label cLabel>Prioridad</label>
+    <select cSelect (change)="onPriorityChange($event)">
+      <option value="">Todas</option>
+      <option value="baja">Baja</option>
+      <option value="media">Media</option>
+      <option value="alta">Alta</option>
+    </select>
+  </c-col>
+
+  <c-col md="3" md="3" xs="6">
+    <label cLabel>Estado</label>
+    <select cSelect (change)="onStatusChange($event)">
+      <option value="">Todas</option>
+      <option value="false">Pendientes</option>
+      <option value="true">Finalizadas</option>
+    </select>
+  </c-col>
+</c-row>
+
+<c-row>
+  <c-col xs="12">
+    <c-card class="mb-4">
+      <c-card-body>
+        @if (spinner()) {
+        <c-row class="mb-3">
+          <c-col xs="12" class="text-center mt-5">
+            <c-spinner color="primary"></c-spinner>
+            <br />
+            <span>Cargando tareas...</span>
+          </c-col>
+        </c-row>
+        }
+        @if (!spinner()) {
+        <table cTable borderless hover [responsive]="true" cAlign="middle" class="mb-3 border ">
+          <thead cTableColor="dark">
+            <tr>
+              <th>Tarea</th>
+              <th class="text-center">Prioridad</th>
+              <th class="text-center" style="width: 5%">Completada</th>
+              <th class="text-center">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (task of tasks(); track task.id) {
+            <tr>
+              <td>
+                <div [class.text-decoration-line-through]="task.finalizada" class="fw-semibold">
+                  {{ task.nombre }}
+                </div>
+                <div class="small text-body-secondary">Creada recientemente</div>
+              </td>
+              <td class="text-center">
+                <c-badge [color]="getPriorityColor(task.prioridad)">
+                  {{ task.prioridad | titlecase }}
+                </c-badge>
+              </td>
+              <td class="text-center">
+                <input type="checkbox" class="form-check-input" [checked]="task.finalizada"
+                  (change)="toggleTaskStatus(task)">
+              </td>
+              <td class="text-center">
+                <c-button-group aria-label="Basic example" role="group">
+                  <button cButton color="info" (click)="editTask(task)">Editar<svg cIcon class="ms-2"
+                      name="cilPencil"></svg></button>
+                  <button cButton color="danger" (click)="deleteTask(task.id!)">Eliminar<svg cIcon class="ms-2"
+                      name="cilTrash"></svg></button>
+                </c-button-group>
+              </td>
+            </tr>
+            }
+            @if (loaded() && tasks().length === 0) {
+            <tr>
+              <td colspan="4" class="text-center py-4 text-muted">No hay tareas pendientes. ¡Buen trabajo!</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+        }
+
+        <c-pagination align="end" class="mt-5 justify-content-center">
+
+          <li cPageItem [disabled]="page() === 1">
+            <button cPageLink (click)="goToPage(page() - 1)">
+              Anterior
+            </button>
+          </li>
+
+          @for (p of [].constructor(totalPages()); track p; let i = $index) {
+          <li cPageItem [active]="page() === i + 1">
+            <button cPageLink (click)="goToPage(i + 1)">
+              {{ i + 1 }}
+            </button>
+          </li>
+          }
+
+          <li cPageItem [disabled]="page() === totalPages()">
+            <button cPageLink (click)="goToPage(page() + 1)">
+              Siguiente
+            </button>
+          </li>
+
+        </c-pagination>
+      </c-card-body>
+    </c-card>
+  </c-col>
+</c-row>
+
+<app-task-modal #taskModal [title]="editMode ? 'Editar Tarea' : 'Nueva Tarea'" confirmText="Guardar"
+  [disableSave]="taskForm.invalid" (onConfirm)="saveTask()">
+  <form cForm [formGroup]="taskForm">
+    <div class="mb-3">
+      <label cLabel>Nombre de la tarea</label>
+      <input cFormControl formControlName="nombre" />
+    </div>
+
+    <div class="mb-3">
+      <label cLabel>Prioridad</label>
+      <select cSelect formControlName="prioridad">
+        <option value="baja">Baja</option>
+        <option value="media">Media</option>
+        <option value="alta">Alta</option>
+      </select>
+    </div>
+  </form>
+</app-task-modal>
+
+<app-confirmation-modal #confirmationModal title="Eliminar tarea" confirmText="Eliminar"
+  (onConfirm)="confirmDeleteTask()">
+  <label cLabel>¿Seguro que deseas eliminar la tarea?</label>
+</app-confirmation-modal>
+
+<app-toast-alert #toast />

@@ -1,0 +1,29 @@
+<!-- Basic -->
+<c-toaster [placement]="position" class="p-3" position="fixed">
+    @if (variant === 'basic') {
+    <c-toast [visible]="visible()" [color]="color" (visibleChange)="onVisibleChange($event)"
+        (timer)="onTimerChange($event)">
+        <c-toast-header>
+            {{ header }}
+        </c-toast-header>
+
+        <c-toast-body>
+            <p>{{ body }}</p>
+            <c-progress thin [color]="progressColor" [value]="percentage()" />
+        </c-toast-body>
+    </c-toast>
+    }
+
+    <!-- Simple -->
+    @if (variant === 'simple') {
+    <c-toast #toast="cToast" (visibleChange)="onVisibleChange($event)" [visible]="visible()"
+        class="align-items-center text-white border-0" [color]="color">
+        <div class="d-flex">
+            <c-toast-body>
+                <span>{{ body }}</span>
+            </c-toast-body>
+            <button aria-label="close" cButtonClose white class="me-2 m-auto" (click)="toast.visible=false"></button>
+        </div>
+    </c-toast>
+    }
+</c-toaster>

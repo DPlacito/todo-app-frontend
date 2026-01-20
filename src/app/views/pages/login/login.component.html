@@ -1,0 +1,84 @@
+<div class="background-login dark:bg-transparent min-vh-100 d-flex flex-row align-items-center">
+  <c-container breakpoint="md">
+    <c-row class="justify-content-center">
+      <c-col lg="6" xl="6">
+        <c-card-group>
+          <c-card class="p-4">
+            <c-card-body>
+              <form cForm [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                <h1>Iniciar sesión</h1>
+                <p class="text-body-secondary">Inicia sesión para administrar tus tareas</p>
+
+                <c-input-group class="mb-3">
+                  <span cInputGroupText>
+                    <svg cIcon name="cil-envelope-closed"></svg>
+                  </span>
+                  <input cFormControl formControlName="email" autocomplete="email" placeholder="Correo electrónico"
+                    [class.is-invalid]="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" />
+                  @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+                  <div class="invalid-feedback">
+                    @if (loginForm.get('email')?.errors?.['required']) {
+                    <div>Correo electrónico requerido</div>
+                    }
+                    @if (loginForm.get('email')?.errors?.['email']) {
+                    <div>Correo electrónico no válido</div>
+                    }
+                  </div>
+                  }
+                </c-input-group>
+
+                <div class="mb-4">
+                  <c-input-group>
+                    <span cInputGroupText>
+                      <svg cIcon name="cilLockLocked"></svg>
+                    </span>
+
+                    <input [type]="showPassword ? 'text' : 'password'" cFormControl formControlName="password"
+                      autocomplete="current-password" placeholder="Contraseña" class="pe-5"
+                      [class.is-invalid]="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+                      required />
+                    <span class="button-eye" (click)="togglePasswordVisibility()" cInputGroupText><i
+                        [class]="showPassword ? 'bi bi-eye-slash' : 'bi bi-eye-fill'"></i></span>
+                    @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+                    <div class="invalid-feedback">
+                      @if (loginForm.get('password')?.errors?.['required']) {
+                      <div>Contraseña requerida</div>
+                      }
+                      @if (loginForm.get('password')?.errors?.['minlength']) {
+                      <div>Mínimo 6 caracteres</div>
+                      }
+                    </div>
+                    }
+                  </c-input-group>
+
+                </div>
+
+                <c-row>
+
+                  <c-col xs="6">
+                    <button cButton class="px-4 w-100 btn-neon" type="submit" [disabled]="loading || loginForm.invalid">
+                      @if (loading) {
+                      <span class="spinner-border spinner-border-sm me-2"></span>
+                      Entrando...
+                      } @else {
+                      Entrar
+                      }
+                    </button>
+                  </c-col>
+                  <c-col class="text-end" xs="6">
+                    <a cButton class="px-0" color="link" routerLink="/register">
+                      ¿Aún no tienes cuenta?
+                    </a>
+                  </c-col>
+                </c-row>
+              </form>
+            </c-card-body>
+          </c-card>
+        </c-card-group>
+      </c-col>
+    </c-row>
+  </c-container>
+</div>
+
+
+<app-toast-alert #toast />
